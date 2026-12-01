@@ -1,3 +1,4 @@
+from django.contrib.admin.views.decorators import staff_member_required
 from django.contrib.auth.decorators import login_required
 from django.shortcuts import render
 from django.utils import timezone
@@ -58,3 +59,19 @@ def report(request):
         'data_geracao': timezone.now(),
     }
     return render(request, 'reagents/report.html', context)
+
+
+@staff_member_required
+def dashboard(request):
+    reagentes = Reagent.objects.all()
+
+    total = reagentes.count()
+    vencidos = sum(1 for r in reagentes if r.status_validade == 'vencido')
+    vencendo = sum(1 for r in reagentes if r.status_validade == 'aviso')
+
+    context = {
+        'total': total,
+        'vencidos': vencidos,
+        'vencendo': vencendo,
+    }
+    return render(request, 'admin/dashboard.html', context)

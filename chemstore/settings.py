@@ -12,6 +12,7 @@ SECRET_KEY = os.environ.get('SECRET_KEY', 'django-insecure-#6xp4po$4&z&=20u8$-%4
 DEBUG = os.environ.get('DEBUG', 'True').lower() in ('true', '1', 'yes')
 
 ALLOWED_HOSTS = os.environ.get('ALLOWED_HOSTS', 'localhost,127.0.0.1').split(',')
+FORCE_SCRIPT_NAME = "/chemstore2/"
 
 INSTALLED_APPS = [
     'jazzmin',
@@ -47,6 +48,7 @@ TEMPLATES = [
                 'django.template.context_processors.request',
                 'django.contrib.auth.context_processors.auth',
                 'django.contrib.messages.context_processors.messages',
+                'reagents.context_processors.estatisticas_reagentes',
             ],
         },
     },
@@ -76,7 +78,7 @@ USE_I18N = True
 
 USE_TZ = True
 
-STATIC_URL = 'static/'
+STATIC_URL = '/chemstore2/static/'
 
 STATICFILES_DIRS = [
     BASE_DIR / 'static',
@@ -133,7 +135,7 @@ JAZZMIN_SETTINGS = {
             },
             {
                 'name': 'Relatório',
-                'url': '/reagents/report/',
+                'url': '/chemstore2/reagents/report/',
                 'icon': 'fa-solid fa-file-alt',
                 'permissions': ['auth.view_user'],
             },
@@ -141,8 +143,8 @@ JAZZMIN_SETTINGS = {
     },
     'topmenu_links': [
         {'name': 'Início', 'url': 'admin:index', 'permissions': ['auth.view_user']},
-        {'name': 'Relatório', 'url': '/reagents/report/', 'permissions': ['auth.view_user']},
-        {'name': 'Site', 'url': '/', 'permissions': ['auth.view_user']},
+        {'name': 'Relatório', 'url': '/chemstore2/reagents/report/', 'permissions': ['auth.view_user']},
+        {'name': 'Site', 'url': '/chemstore2/', 'permissions': ['auth.view_user']},
     ],
 }
 

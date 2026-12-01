@@ -1,0 +1,71 @@
+{% extends "admin/index.html" %}
+{% load static %}
+
+{% block extrahead %}
+{{ block.super }}
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+  .stats-cards {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 2rem;
+    flex-wrap: wrap;
+  }
+  .stat-card {
+    flex: 1;
+    min-width: 200px;
+    padding: 1.5rem 1rem;
+    border-radius: 10px;
+    color: white;
+    text-align: center;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+  }
+  .stat-card.total {
+    background: linear-gradient(135deg, #4299e1, #3182ce);
+  }
+  .stat-card.vencendo {
+    background: linear-gradient(135deg, #ed8936, #dd6b20);
+  }
+  .stat-card.vencidos {
+    background: linear-gradient(135deg, #f56565, #e53e3e);
+  }
+  .stat-card .valor {
+    margin: 0;
+    font-size: 2.5rem;
+    font-weight: 700;
+  }
+  .stat-card .rotulo {
+    margin: 0.5rem 0 0;
+    font-size: 0.95rem;
+    opacity: 0.95;
+    font-weight: 500;
+  }
+  .stat-card .icone {
+    font-size: 1.5rem;
+    margin-bottom: 0.5rem;
+    display: block;
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="stats-cards">
+  <div class="stat-card total">
+    <span class="icone"><i class="fa-solid fa-flask"></i></span>
+    <h3 class="valor">{{ total_reagentes }}</h3>
+    <p class="rotulo">Total de Reagentes</p>
+  </div>
+  <div class="stat-card vencendo">
+    <span class="icone"><i class="fa-solid fa-triangle-exclamation"></i></span>
+    <h3 class="valor">{{ vencendo_reagentes }}</h3>
+    <p class="rotulo">Vencendo em 30 Dias</p>
+  </div>
+  <div class="stat-card vencidos">
+    <span class="icone"><i class="fa-solid fa-circle-xmark"></i></span>
+    <h3 class="valor">{{ vencidos_reagentes }}</h3>
+    <p class="rotulo">Vencidos</p>
+  </div>
+</div>
+
+{{ block.super }}
+{% endblock %}
