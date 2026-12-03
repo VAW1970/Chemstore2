@@ -12,7 +12,6 @@ SECRET_KEY = os.environ.get('SECRET_KEY', 'django-insecure-#6xp4po$4&z&=20u8$-%4
 DEBUG = os.environ.get('DEBUG', 'True').lower() in ('true', '1', 'yes')
 
 ALLOWED_HOSTS = os.environ.get('ALLOWED_HOSTS', 'localhost,127.0.0.1').split(',')
-FORCE_SCRIPT_NAME = "/chemstore2/"
 
 INSTALLED_APPS = [
     'jazzmin',
